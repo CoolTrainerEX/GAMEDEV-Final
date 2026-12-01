@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Main.uss?fileID=7433441132597879392&amp;guid=e66f67208f8cfc24492d827b2fa21fe6&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Pause.uss?fileID=7433441132597879392&amp;guid=ab061f74746834e4aa8e3c57a00648d5&amp;type=3#Pause"/>
+    <ui:Button text="Back to Game" name="Play"/>
+    <ui:Button text="Exit to Main Menu" name="Exit"/>
+</ui:UXML>

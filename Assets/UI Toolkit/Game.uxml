@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="HUD" src="project://database/Assets/UI%20Toolkit/HUD.uxml?fileID=9197481963319205126&amp;guid=05f6de0a47c8fe3498cc6e3e88fb3e49&amp;type=3#HUD"/>
+    <ui:Template name="Pause" src="project://database/Assets/UI%20Toolkit/Pause.uxml?fileID=9197481963319205126&amp;guid=386bde5a2aaedf54c9eee965d193e2e0&amp;type=3#Pause"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Main.uss?fileID=7433441132597879392&amp;guid=e66f67208f8cfc24492d827b2fa21fe6&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI%20Toolkit/Game.uss?fileID=7433441132597879392&amp;guid=8eed2fb2892adc74b9c43ffe0495dc43&amp;type=3#Game"/>
+    <ui:Instance template="HUD" name="HUD"/>
+    <ui:Instance template="Pause" name="Pause" style="display: none;"/>
+</ui:UXML>
