@@ -23,7 +23,7 @@ public class GameInput : MonoBehaviour
         uiActionMap.Disable();
     }
 
-    private void OnPauseInput(InputAction.CallbackContext context)
+    private static void OnPauseInput(InputAction.CallbackContext context)
     {
         GameManager.Instance.TogglePause();
     }

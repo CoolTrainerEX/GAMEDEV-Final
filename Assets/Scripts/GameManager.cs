@@ -1,10 +1,23 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     public event Action<bool> Pause;
+    public float Progress
+    {
+        get => progress; set
+        {
+            progress = value;
+
+            if (progress >= settings.goal) SceneManager.LoadScene("Win");
+        }
+    }
+
+    [SerializeField] private GameSettings settings;
+    [SerializeField] private float progress;
 
     private bool isPaused = false;
 
@@ -26,7 +39,13 @@ public class GameManager : MonoBehaviour
 
     }
 
-    private void OnPause(bool paused)
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Rock")) Destroy(other.gameObject);
+        else if (other.CompareTag("Player")) Debug.Log("Out of bounds.");
+    }
+
+    private static void OnPause(bool paused)
     {
         Time.timeScale = paused ? 0 : 1;
     }

@@ -1,0 +1,37 @@
+using System;
+using UnityEngine;
+
+[RequireComponent(typeof(AudioSource))]
+public class Health : MonoBehaviour
+{
+    public event Action Died;
+    public float MaxHealth { get => maxHealth; set => maxHealth = health = value; }
+    public float CurrentHealth
+    {
+        get => health;
+        set
+        {
+            health = value;
+
+            if (health > 0) audio.PlayOneShot(damageAudio);
+            else Died.Invoke();
+        }
+    }
+
+    [SerializeField] private float maxHealth;
+    [SerializeField] private float health;
+    [SerializeField] private AudioClip damageAudio;
+
+    private AudioSource audio;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        audio = GetComponent<AudioSource>();
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        CurrentHealth -= collision.impulse.magnitude;
+    }
+}

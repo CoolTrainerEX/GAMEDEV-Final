@@ -1,0 +1,34 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+[RequireComponent(typeof(PlayerStats))]
+public class PlayerHealth : Health
+{
+    private PlayerStats stats;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        stats = GetComponent<PlayerStats>();
+        Died += OnDied;
+        stats.HealthLvlChange += OnHealthLvlChange;
+
+        OnHealthLvlChange();
+    }
+
+    void OnDestroy()
+    {
+        Died -= OnDied;
+        stats.HealthLvlChange -= OnHealthLvlChange;
+    }
+
+    private void OnDied()
+    {
+        SceneManager.LoadScene("Lose");
+    }
+
+    private void OnHealthLvlChange()
+    {
+        MaxHealth = stats.Health;
+    }
+}

@@ -52,12 +52,12 @@ public class GameUIManager : MonoBehaviour
         }
     }
 
-    private void OnPlay()
+    private static void OnPlay()
     {
         GameManager.Instance.TogglePause();
     }
 
-    private void OnExit()
+    private static void OnExit()
     {
         GameManager.Instance.TogglePause();
         SceneManager.LoadScene("Menu");
