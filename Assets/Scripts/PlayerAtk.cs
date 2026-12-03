@@ -24,7 +24,7 @@ public class PlayerAtk : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (time <= 1 / stats.AtkRate)
+        if (time <= 1 / stats.GetValue(PlayerUpgrades.Upgrade.ATK_RATE))
         {
             time += Time.deltaTime;
             return;

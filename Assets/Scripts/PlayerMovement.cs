@@ -30,13 +30,13 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        rigidbody.AddRelativeForce(stats.MaxThrottle * Throttle * Vector3.forward);
-        rigidbody.MoveRotation(Quaternion.Slerp(rigidbody.rotation, Camera.main.transform.rotation, stats.Handling * Time.fixedDeltaTime));
+        rigidbody.AddRelativeForce(stats.GetValue(PlayerUpgrades.Upgrade.MAX_THROTTLE) * Throttle * Vector3.forward);
+        rigidbody.MoveRotation(Quaternion.Slerp(rigidbody.rotation, Camera.main.transform.rotation, stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * Time.fixedDeltaTime));
 
-        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.Handling * settings.stabilizeMultiplier) : Vector3.zero;
+        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * settings.stabilizeMultiplier) : Vector3.zero;
 
         rigidbody.AddForce(Stabilize);
 
-        Stabilize /= stats.Handling * settings.stabilizeMultiplier;
+        Stabilize /= stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * settings.stabilizeMultiplier;
     }
 }

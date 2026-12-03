@@ -7,7 +7,6 @@ using Cursor = UnityEngine.Cursor;
 public class MenuManager : MonoBehaviour
 {
     private PanelRenderer panelRenderer;
-
     private int version = 0;
 
 

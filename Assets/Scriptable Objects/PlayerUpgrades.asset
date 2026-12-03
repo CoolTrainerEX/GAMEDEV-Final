@@ -12,11 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d089f27230311d469e1a3610cecf12d, type: 3}
   m_Name: PlayerUpgrades
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgrades
-  maxThrottle:
-  - 10
-  handling:
-  - 5
-  atkRate:
-  - 10
-  health:
-  - 100
+  upgrades:
+  - key: 0
+    value:
+    - cost: 0
+      value: 100
+  - key: 1
+    value:
+    - cost: 0
+      value: 1
+  - key: 3
+    value:
+    - cost: 0
+      value: 1
+  - key: 2
+    value:
+    - cost: 0
+      value: 1

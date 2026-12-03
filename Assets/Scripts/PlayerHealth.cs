@@ -30,6 +30,6 @@ public class PlayerHealth : Health
 
     private void OnHealthLvlChange()
     {
-        MaxHealth = stats.Health;
+        MaxHealth = stats.GetValue(PlayerUpgrades.Upgrade.HEALTH);
     }
 }

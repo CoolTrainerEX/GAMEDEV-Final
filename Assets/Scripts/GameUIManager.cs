@@ -8,7 +8,6 @@ public class GameUIManager : MonoBehaviour
     private PanelRenderer panelRenderer;
     private TemplateContainer hudElement;
     private TemplateContainer pauseElement;
-
     private int version = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
