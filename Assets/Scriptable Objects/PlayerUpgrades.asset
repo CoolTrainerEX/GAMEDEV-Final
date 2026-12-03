@@ -15,8 +15,8 @@ MonoBehaviour:
   maxThrottle:
   - 10
   handling:
-  - 100
-  atkRate:
   - 5
+  atkRate:
+  - 10
   health:
   - 100

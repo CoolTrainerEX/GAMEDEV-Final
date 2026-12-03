@@ -33,8 +33,10 @@ public class PlayerMovement : MonoBehaviour
         rigidbody.AddRelativeForce(stats.MaxThrottle * Throttle * Vector3.forward);
         rigidbody.MoveRotation(Quaternion.Slerp(rigidbody.rotation, Camera.main.transform.rotation, stats.Handling * Time.fixedDeltaTime));
 
-        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.Handling) : Vector3.zero;
+        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.Handling * settings.stabilizeMultiplier) : Vector3.zero;
 
         rigidbody.AddForce(Stabilize);
+
+        Stabilize /= stats.Handling * settings.stabilizeMultiplier;
     }
 }

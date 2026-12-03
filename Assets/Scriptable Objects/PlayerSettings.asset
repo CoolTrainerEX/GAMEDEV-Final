@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: PlayerSettings
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSettings
   throttleRate: 0.52
+  stabilizeMultiplier: 10
   atkDamage: 3
   laserSpeed: 500
   laser: {fileID: 1602302004832138721, guid: 7472258e6367d634f8351fb023ca37cd, type: 3}

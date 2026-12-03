@@ -30,6 +30,8 @@ public class Rock : MonoBehaviour
 
     private void OnDied()
     {
+        GameManager.Instance.Progress += health.MaxHealth * settings.rockLootMultiplier;
+        GameManager.Instance.SpawnRock();
         Destroy(gameObject);
     }
 }
