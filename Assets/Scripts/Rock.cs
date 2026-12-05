@@ -30,8 +30,13 @@ public class Rock : MonoBehaviour
 
     private void OnDied()
     {
+        var explosion = Instantiate(settings.explosion, transform.position, Quaternion.identity);
+
         GameManager.Instance.Progress += health.MaxHealth * settings.rockLootMultiplier;
+        explosion.transform.localScale *= health.MaxHealth;
+
         GameManager.Instance.SpawnRock();
+        Destroy(explosion, explosion.GetComponent<AudioSource>().clip.length);
         Destroy(gameObject);
     }
 }

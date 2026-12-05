@@ -18,6 +18,7 @@ public class Health : MonoBehaviour
         }
     }
 
+    [SerializeField] private GameSettings settings;
     [SerializeField] private float maxHealth;
     [SerializeField] private float health;
     [SerializeField] private AudioClip damageAudio;
@@ -32,6 +33,8 @@ public class Health : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        CurrentHealth -= collision.impulse.magnitude;
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall")) return;
+
+        CurrentHealth -= collision.impulse.magnitude * settings.collisionDamageMultiplier;
     }
 }

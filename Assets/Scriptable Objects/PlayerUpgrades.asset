@@ -20,7 +20,7 @@ MonoBehaviour:
   - key: 1
     value:
     - cost: 0
-      value: 1
+      value: 10000
   - key: 3
     value:
     - cost: 0
@@ -28,4 +28,4 @@ MonoBehaviour:
   - key: 2
     value:
     - cost: 0
-      value: 1
+      value: 20

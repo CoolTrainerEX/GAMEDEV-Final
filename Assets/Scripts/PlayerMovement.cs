@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(PlayerStats))]
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(ConfigurableJoint))]
 public class PlayerMovement : MonoBehaviour
 {
     public float Throttle { get; private set; } = 0;
@@ -13,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerInput input;
     private PlayerStats stats;
     private Rigidbody rigidbody;
+    private ConfigurableJoint joint;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,6 +22,15 @@ public class PlayerMovement : MonoBehaviour
         input = GetComponent<PlayerInput>();
         stats = GetComponent<PlayerStats>();
         rigidbody = GetComponent<Rigidbody>();
+        joint = GetComponent<ConfigurableJoint>();
+        stats.LeveledUp += OnLeveledUp;
+
+        OnLeveledUp(PlayerUpgrades.Upgrade.HANDLING);
+    }
+
+    void OnDestroy()
+    {
+        stats.LeveledUp -= OnLeveledUp;
     }
 
     // Update is called once per frame
@@ -30,13 +41,23 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        rigidbody.AddRelativeForce(stats.GetValue(PlayerUpgrades.Upgrade.MAX_THROTTLE) * Throttle * Vector3.forward);
-        rigidbody.MoveRotation(Quaternion.Slerp(rigidbody.rotation, Camera.main.transform.rotation, stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * Time.fixedDeltaTime));
 
-        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * settings.stabilizeMultiplier) : Vector3.zero;
+        Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.Values[PlayerUpgrades.Upgrade.HANDLING] * settings.stabilizeMultiplier) : Vector3.zero;
 
+        rigidbody.AddRelativeForce(stats.Values[PlayerUpgrades.Upgrade.MAX_THROTTLE] * Throttle * Vector3.forward);
         rigidbody.AddForce(Stabilize);
 
-        Stabilize /= stats.GetValue(PlayerUpgrades.Upgrade.HANDLING) * settings.stabilizeMultiplier;
+        Stabilize /= stats.Values[PlayerUpgrades.Upgrade.HANDLING] * settings.stabilizeMultiplier;
+    }
+
+    private void OnLeveledUp(PlayerUpgrades.Upgrade upgrade)
+    {
+        if (upgrade != PlayerUpgrades.Upgrade.HANDLING) return;
+
+        var slerpDrive = joint.slerpDrive;
+
+        slerpDrive.positionSpring = stats.Values[upgrade];
+        slerpDrive.positionDamper = 2 * Mathf.Sqrt(slerpDrive.positionSpring * Mathf.Max(rigidbody.inertiaTensor.x, Mathf.Max(rigidbody.inertiaTensor.y, rigidbody.inertiaTensor.z)));
+        joint.slerpDrive = slerpDrive;
     }
 }

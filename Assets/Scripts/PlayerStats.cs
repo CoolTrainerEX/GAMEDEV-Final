@@ -5,28 +5,21 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    public event Action HealthLvlChange;
+    public event Action<PlayerUpgrades.Upgrade> LeveledUp;
+    public Dictionary<PlayerUpgrades.Upgrade, int> Levels { get; private set; } = Enum.GetValues(typeof(PlayerUpgrades.Upgrade)).Cast<PlayerUpgrades.Upgrade>().ToDictionary(upgrade => upgrade, _ => 0);
+    public Dictionary<PlayerUpgrades.Upgrade, float> Values => upgrades.upgrades.ToDictionary(kvp => kvp.Key, kvp => kvp.Value[Levels[kvp.Key]].value);
+    public Dictionary<PlayerUpgrades.Upgrade, float> Costs => upgrades.upgrades.ToDictionary(kvp => kvp.Key, kvp => Levels[kvp.Key] + 1 < kvp.Value.Count ? kvp.Value[Levels[kvp.Key] + 1].cost : float.NaN);
 
     [SerializeField] private PlayerUpgrades upgrades;
-    [SerializeField] private Dictionary<PlayerUpgrades.Upgrade, int> upgradeLvls = Enum.GetValues(typeof(PlayerUpgrades.Upgrade)).Cast<PlayerUpgrades.Upgrade>().ToDictionary(upgrade => upgrade, _ => 0);
 
-    public float GetValue(PlayerUpgrades.Upgrade upgrade)
+    public bool TryLevelUp(PlayerUpgrades.Upgrade upgrade)
     {
-        return upgrades.upgrades[upgrade][upgradeLvls[upgrade]].value;
-    }
+        if (float.IsNaN(Costs[upgrade]) || Costs[upgrade] > GameManager.Instance.Progress) return false;
 
-    public bool LvlUp(PlayerUpgrades.Upgrade upgrade)
-    {
-        if (upgradeLvls[upgrade] >= upgrades.upgrades[upgrade].Count) return false;
+        Levels[upgrade]++;
+        GameManager.Instance.Progress -= Costs[upgrade];
 
-        var cost = upgrades.upgrades[upgrade][upgradeLvls[upgrade] + 1].cost;
-
-        if (cost > GameManager.Instance.Progress) return false;
-
-        upgradeLvls[upgrade]++;
-        GameManager.Instance.Progress -= cost;
-
-        if (upgrade == PlayerUpgrades.Upgrade.HEALTH) HealthLvlChange.Invoke();
+        LeveledUp.Invoke(upgrade);
 
         return true;
     }

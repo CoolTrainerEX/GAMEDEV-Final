@@ -11,16 +11,16 @@ public class PlayerHealth : Health
     {
         stats = GetComponent<PlayerStats>();
         Died += OnDied;
-        stats.HealthLvlChange += OnHealthLvlChange;
+        stats.LeveledUp += OnLeveledUp;
 
-        OnHealthLvlChange();
+        OnLeveledUp(PlayerUpgrades.Upgrade.HEALTH);
         base.Start();
     }
 
     void OnDestroy()
     {
         Died -= OnDied;
-        stats.HealthLvlChange -= OnHealthLvlChange;
+        stats.LeveledUp -= OnLeveledUp;
     }
 
     private static void OnDied()
@@ -28,8 +28,10 @@ public class PlayerHealth : Health
         SceneManager.LoadScene("Lose");
     }
 
-    private void OnHealthLvlChange()
+    private void OnLeveledUp(PlayerUpgrades.Upgrade upgrade)
     {
-        MaxHealth = stats.GetValue(PlayerUpgrades.Upgrade.HEALTH);
+        if (upgrade != PlayerUpgrades.Upgrade.HEALTH) return;
+
+        MaxHealth = stats.Values[upgrade];
     }
 }

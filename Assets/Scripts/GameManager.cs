@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
-[RequireComponent(typeof(Collider))]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -21,14 +20,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameSettings settings;
     [SerializeField] private float progress;
 
-    private Collider collider;
     private bool isPaused = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Instance = this;
-        collider = GetComponent<Collider>();
         Pause += OnPause;
 
         for (int i = 0; i < settings.rockPopulation; i++) SpawnRock();
@@ -39,10 +36,9 @@ public class GameManager : MonoBehaviour
         Pause -= OnPause;
     }
 
-    void OnTriggerExit(Collider other)
+    void OnDrawGizmos()
     {
-        other.attachedRigidbody.linearVelocity = Vector3.zero;
-        other.attachedRigidbody.AddForce((transform.position - other.attachedRigidbody.position).normalized * settings.boundForce, ForceMode.Impulse);
+        Gizmos.DrawWireCube(settings.bounds.center, settings.bounds.size);
     }
 
     private static void OnPause(bool paused)
@@ -52,7 +48,7 @@ public class GameManager : MonoBehaviour
 
     public void SpawnRock()
     {
-        Instantiate(settings.rock, new Vector3(Random.Range(collider.bounds.min.x, collider.bounds.max.x), Random.Range(collider.bounds.min.y, collider.bounds.max.y), Random.Range(collider.bounds.min.z, collider.bounds.max.z)), Random.rotation);
+        Instantiate(settings.rock, new Vector3(Random.Range(settings.bounds.min.x, settings.bounds.max.x), Random.Range(settings.bounds.min.y, settings.bounds.max.y), Random.Range(settings.bounds.min.z, settings.bounds.max.z)), Random.rotation);
     }
 
     public void TogglePause()

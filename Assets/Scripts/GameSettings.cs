@@ -5,12 +5,14 @@ using UnityEngine;
 public class GameSettings : ScriptableObject
 {
     public float goal;
-    public float boundForce;
+    public Bounds bounds;
+    public float collisionDamageMultiplier;
     public int rockPopulation;
     public float rockMaxSpeed;
     public float rockMinHealth;
     public float rockMaxHealth;
     public float rockLootMultiplier;
+    public GameObject explosion;
     public GameObject rock;
     public List<Mesh> rocks;
 }
