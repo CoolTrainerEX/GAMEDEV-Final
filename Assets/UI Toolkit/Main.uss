@@ -1,7 +1,46 @@
+Button {
+    border-color: rgba(0, 0, 255, 0.502);
+    border-width: 4px;
+    border-radius: 8px;
+    background-color: rgba(96, 96, 191, 0.502);
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/Audiowide-Regular%20SDF.asset?fileID=11400000&guid=e8deb31441d8923489e7de6c4a35156c&type=2#Audiowide-Regular SDF");
+    color: rgb(0, 0, 64);
+    text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.502);
+    font-size: 24px;
+    transition-duration: 0.5s;
+}
 
+Button:hover,
+Button:focus {
+    border-color: rgba(0, 0, 255, 0.749);
+    background-color: rgba(48, 48, 191, 0.749);
+}
 
+.menu {
+    width: 75%;
+    margin: auto;
+    justify-content: center;
+}
 
+.bars {
+    justify-content: flex-end;
+    width: 75%;
+    margin: auto;
+}
 
+.unity-progress-bar__background {
+    border-width: 4px;
+    border-radius: 8px;
+    transition-duration: 0.5s;
+}
 
+.unity-progress-bar__progress {
+    transition-duration: 0.5s;
+}
+
+.unity-progress-bar__title {
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/Audiowide-Regular%20SDF.asset?fileID=11400000&guid=e8deb31441d8923489e7de6c4a35156c&type=2#Audiowide-Regular SDF");
+    text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.502);
+}
 
 

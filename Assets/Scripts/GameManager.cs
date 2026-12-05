@@ -7,13 +7,14 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     public event Action<bool> Pause;
+    public float Goal => settings.goal;
     public float Progress
     {
         get => progress; set
         {
             progress = value;
 
-            if (progress >= settings.goal) SceneManager.LoadScene("Win");
+            if (progress >= Goal) SceneManager.LoadScene("Win");
         }
     }
 

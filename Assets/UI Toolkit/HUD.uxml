@@ -1,5 +1,10 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Main.uss?fileID=7433441132597879392&amp;guid=e66f67208f8cfc24492d827b2fa21fe6&amp;type=3#Main"/>
     <Style src="project://database/Assets/UI%20Toolkit/HUD.uss?fileID=7433441132597879392&amp;guid=ac01cf7c58846f8409a2e237997e5fa5&amp;type=3#HUD"/>
-    <ui:Image source="project://database/Assets/Images/Cursor.svg?fileID=6192944022281365145&amp;guid=ba58c3d3286f571498e137e050fc33a0&amp;type=3#Cursor" name="Reticle"/>
+    <ui:Image source="project://database/Assets/Images/Reticle.svg?fileID=6192944022281365145&amp;guid=ba58c3d3286f571498e137e050fc33a0&amp;type=3#Reticle" name="Reticle"/>
+    <ui:VisualElement class="bars" style="flex-grow: 1;">
+        <ui:ProgressBar high-value="1" name="Throttle"/>
+        <ui:ProgressBar name="Health"/>
+        <ui:ProgressBar name="Progress"/>
+    </ui:VisualElement>
 </ui:UXML>

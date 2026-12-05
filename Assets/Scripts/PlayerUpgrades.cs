@@ -8,7 +8,7 @@ public static class UpgradeExtensions
     {
         return upgrade switch
         {
-            PlayerUpgrades.Upgrade.MAX_THROTTLE => "Max Throttle",
+            PlayerUpgrades.Upgrade.THROTTLE => "Max Throttle",
             PlayerUpgrades.Upgrade.HANDLING => "Handling",
             PlayerUpgrades.Upgrade.ATK_RATE => "Attack Rate",
             PlayerUpgrades.Upgrade.HEALTH => "Health",
@@ -29,7 +29,7 @@ public class PlayerUpgrades : ScriptableObject
 
     public enum Upgrade
     {
-        MAX_THROTTLE,
+        THROTTLE,
         HANDLING,
         ATK_RATE,
         HEALTH

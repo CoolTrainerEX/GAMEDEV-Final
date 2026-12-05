@@ -147,11 +147,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -8387573770527813542, guid: ea09d195609d82847a8dde64eade14a1, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 41e86e2663d9e054ebe1dbf004fcdc43, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6961987b53411034da510f6d4b09579b, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -527,6 +527,7 @@ GameObject:
   - component: {fileID: 2072355288}
   - component: {fileID: 2072355291}
   - component: {fileID: 2072355292}
+  - component: {fileID: 2072355293}
   m_Layer: 5
   m_Name: PanelRenderer
   m_TagString: Untagged
@@ -716,6 +717,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cc26b129bb78ed4596d02e405d2bee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OverManager
+--- !u!114 &2072355293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072355287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa1cf5304ee537144b9a249fc7f237a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClick
+  settings: {fileID: 11400000, guid: f5eba9cdc9b922d4c8ea1121d17bf3f1, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

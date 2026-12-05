@@ -1,0 +1,111 @@
+.bar-btn {
+    border-width: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.bar-btn:hover,
+.bar-btn:focus {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.bar-btn > ProgressBar {
+    margin: 0;
+    font-size: 14px;
+}
+
+#ThrottleUpgrade .unity-progress-bar__background {
+    border-color: rgba(255, 255, 255, 0.502);
+    background-color: rgba(191, 191, 191, 0.502);
+}
+
+#ThrottleUpgrade .unity-progress-bar__background:hover,
+#ThrottleUpgrade .unity-progress-bar__background:focus {
+    border-color: rgba(255, 255, 255, 0.749);
+    background-color: rgba(191, 191, 191, 0.749);
+}
+
+#ThrottleUpgrade .unity-progress-bar__progress {
+    background-color: rgba(191, 191, 191, 0.749);
+}
+
+#ThrottleUpgrade .unity-progress-bar__progress:hover,
+#ThrottleUpgrade .unity-progress-bar__progress:focus {
+    background-color: rgba(191, 191, 191, 0.749);
+}
+
+#ThrottleUpgrade .unity-progress-bar__title {
+    color: rgb(64, 64, 64);
+}
+
+#HandlingUpgrade .unity-progress-bar__background {
+    border-color: rgba(0, 0, 255, 0.502);
+    background-color: rgba(96, 96, 191, 0.502);
+}
+
+#HandlingUpgrade .unity-progress-bar__background:hover,
+#HandlingUpgrade .unity-progress-bar__background:focus {
+    border-color: rgba(0, 0, 255, 0.749);
+    background-color: rgba(48, 48, 191, 0.749);
+}
+
+#HandlingUpgrade .unity-progress-bar__progress {
+    background-color: rgba(48, 48, 191, 0.749);
+}
+
+#HandlingUpgrade .unity-progress-bar__progress:hover,
+#HandlingUpgrade .unity-progress-bar__progress:focus {
+    background-color: rgba(48, 48, 191, 0.749);
+}
+
+#HandlingUpgrade .unity-progress-bar__title {
+    color: rgb(0, 0, 64);
+}
+
+#AtkRateUpgrade .unity-progress-bar__background {
+    border-color: rgba(0, 255, 0, 0.502);
+    background-color: rgba(96, 191, 96, 0.502);
+}
+
+#AtkRateUpgrade .unity-progress-bar__background:hover,
+#AtkRateUpgrade .unity-progress-bar__background:focus {
+    border-color: rgba(0, 255, 0, 0.749);
+    background-color: rgba(48, 191, 48, 0.749);
+}
+
+#AtkRateUpgrade .unity-progress-bar__progress {
+    background-color: rgba(48, 191, 48, 0.749);
+}
+
+#AtkRateUpgrade .unity-progress-bar__progress:hover,
+#AtkRateUpgrade .unity-progress-bar__progress:focus {
+    background-color: rgba(48, 191, 48, 0.749);
+}
+
+#AtkRateUpgrade .unity-progress-bar__title {
+    color: rgb(0, 64, 0);
+}
+
+#HealthUpgrade .unity-progress-bar__background {
+    border-color: rgba(255, 0, 0, 0.502);
+    background-color: rgba(191, 96, 96, 0.502);
+}
+
+#HealthUpgrade .unity-progress-bar__background:hover,
+#HealthUpgrade .unity-progress-bar__background:focus {
+    border-color: rgba(255, 0, 0, 0.749);
+    background-color: rgba(191, 48, 48, 0.749);
+}
+
+#HealthUpgrade .unity-progress-bar__progress {
+    background-color: rgba(191, 48, 48, 0.749);
+}
+
+#HealthUpgrade .unity-progress-bar__progress:hover,
+#HealthUpgrade .unity-progress-bar__progress:focus {
+    background-color: rgba(191, 48, 48, 0.749);
+}
+
+#HealthUpgrade .unity-progress-bar__title {
+    color: rgb(64, 0, 0);
+}

@@ -17,6 +17,8 @@ MonoBehaviour:
     value:
     - cost: 0
       value: 100
+    - cost: 2
+      value: 200
   - key: 1
     value:
     - cost: 0
