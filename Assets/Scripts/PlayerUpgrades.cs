@@ -8,7 +8,7 @@ public static class UpgradeExtensions
     {
         return upgrade switch
         {
-            PlayerUpgrades.Upgrade.THROTTLE => "Max Throttle",
+            PlayerUpgrades.Upgrade.THROTTLE => "Throttle",
             PlayerUpgrades.Upgrade.HANDLING => "Handling",
             PlayerUpgrades.Upgrade.ATK_RATE => "Attack Rate",
             PlayerUpgrades.Upgrade.HEALTH => "Health",

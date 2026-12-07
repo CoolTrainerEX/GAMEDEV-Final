@@ -16,12 +16,12 @@ MonoBehaviour:
   bounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 250, y: 250, z: 250}
-  collisionDamageMultiplier: 1.71
-  rockPopulation: 12
+  collisionDamageMultiplier: 0.1
+  rockPopulation: 100
   rockMaxSpeed: 1
-  rockMinHealth: 10
-  rockMaxHealth: 100
-  rockLootMultiplier: 1
+  rockMinHealth: 5
+  rockMaxHealth: 50
+  rockLootMultiplier: 2
   explosion: {fileID: 1121192042590650, guid: fdd5cfd51c3ac1d4ba1d0ffc65027c75, type: 3}
   rock: {fileID: 4882686500630860185, guid: 4cd5e2a341b8fcf4c98e07935a95a06c, type: 3}
   rocks:

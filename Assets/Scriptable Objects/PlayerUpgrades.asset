@@ -16,18 +16,48 @@ MonoBehaviour:
   - key: 0
     value:
     - cost: 0
+      value: 50
+    - cost: 100
       value: 100
-    - cost: 2
+    - cost: 200
       value: 200
+    - cost: 500
+      value: 250
+    - cost: 1000
+      value: 500
   - key: 1
     value:
     - cost: 0
+      value: 1000
+    - cost: 100
+      value: 2500
+    - cost: 200
+      value: 5000
+    - cost: 500
       value: 10000
+    - cost: 1000
+      value: 100000
   - key: 3
     value:
     - cost: 0
-      value: 1
+      value: 50
+    - cost: 100
+      value: 100
+    - cost: 250
+      value: 200
+    - cost: 500
+      value: 350
+    - cost: 1000
+      value: 500
   - key: 2
     value:
     - cost: 0
+      value: 2
+    - cost: 100
+      value: 5
+    - cost: 200
+      value: 10
+    - cost: 500
       value: 20
+    - cost: 1000
+      value: 30

@@ -23,7 +23,7 @@ Button:focus {
 }
 
 .bars {
-    justify-content: flex-end;
+    justify-content: flex-start;
     width: 75%;
     margin: auto;
 }

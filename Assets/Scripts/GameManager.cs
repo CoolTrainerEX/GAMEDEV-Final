@@ -49,7 +49,17 @@ public class GameManager : MonoBehaviour
 
     public void SpawnRock()
     {
-        Instantiate(settings.rock, new Vector3(Random.Range(settings.bounds.min.x, settings.bounds.max.x), Random.Range(settings.bounds.min.y, settings.bounds.max.y), Random.Range(settings.bounds.min.z, settings.bounds.max.z)), Random.rotation);
+        Vector3 position;
+        SphereCollider collider;
+        var health = Random.Range(settings.rockMinHealth, settings.rockMaxHealth);
+
+        do
+        {
+            position = new Vector3(Random.Range(settings.bounds.min.x, settings.bounds.max.x), Random.Range(settings.bounds.min.y, settings.bounds.max.y), Random.Range(settings.bounds.min.z, settings.bounds.max.z));
+            collider = settings.rock.GetComponent<SphereCollider>();
+        } while (Physics.CheckSphere(position + collider.center, collider.radius * settings.rock.transform.localScale.x * health));
+
+        Instantiate(settings.rock, position, Random.rotation).GetComponent<Rock>().SetHealth(health);
     }
 
     public void TogglePause()

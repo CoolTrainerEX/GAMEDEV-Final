@@ -6,7 +6,7 @@ public class Thruster : MonoBehaviour
 {
     protected float strength;
 
-    private ParticleSystem.MainModule particle;
+    private ParticleSystem.MainModule main;
     private ParticleSystem.EmissionModule emission;
     private AudioSource audio;
     private float startSpeed;
@@ -17,17 +17,17 @@ public class Thruster : MonoBehaviour
     {
         var particle = GetComponent<ParticleSystem>();
 
-        this.particle = particle.main;
+        main = particle.main;
         emission = particle.emission;
         audio = GetComponent<AudioSource>();
-        startSpeed = this.particle.startSpeed.constant;
+        startSpeed = main.startSpeed.constant;
         rateOverTime = emission.rateOverTime.constant;
     }
 
     // Update is called once per frame
     protected virtual void Update()
     {
-        particle.startSpeed = strength * startSpeed;
+        main.startSpeed = strength * startSpeed;
         emission.rateOverTime = strength * rateOverTime;
         audio.volume = strength;
     }

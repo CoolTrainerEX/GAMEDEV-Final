@@ -45,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
         Stabilize = input.IsStabilizing ? Vector3.ClampMagnitude(-rigidbody.linearVelocity, stats.Values[PlayerUpgrades.Upgrade.HANDLING] * settings.stabilizeMultiplier) : Vector3.zero;
 
         rigidbody.AddRelativeForce(stats.Values[PlayerUpgrades.Upgrade.THROTTLE] * Throttle * Vector3.forward);
-        rigidbody.AddForce(Stabilize);
+        rigidbody.AddForce(Stabilize, ForceMode.VelocityChange);
 
         Stabilize /= stats.Values[PlayerUpgrades.Upgrade.HANDLING] * settings.stabilizeMultiplier;
     }

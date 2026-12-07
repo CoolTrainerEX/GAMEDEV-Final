@@ -9,23 +9,32 @@ public class Rock : MonoBehaviour
     [SerializeField] private GameSettings settings;
 
     private Health health;
+    private Rigidbody rigidbody;
     private AudioSource audio;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        var rigidbody = GetComponent<Rigidbody>();
-
-        health = GetComponent<Health>();
-        audio = GetComponent<AudioSource>();
         GetComponent<MeshFilter>().mesh = settings.rocks[Random.Range(0, settings.rocks.Count)];
-        health.MaxHealth = Random.Range(settings.rockMinHealth, settings.rockMaxHealth);
-        transform.localScale *= health.MaxHealth;
-        rigidbody.mass = health.MaxHealth;
         rigidbody.linearVelocity = Random.insideUnitSphere * settings.rockMaxSpeed;
         rigidbody.angularVelocity = Random.insideUnitSphere * settings.rockMaxSpeed;
-        audio.pitch *= (1 - health.MaxHealth / settings.rockMaxHealth) * 2;
         health.Died += OnDied;
+    }
+
+    /// Get on awake so <see cref="SetHealth"=> can be called during instantiation.
+    void Awake()
+    {
+        health = GetComponent<Health>();
+        rigidbody = GetComponent<Rigidbody>();
+        audio = GetComponent<AudioSource>();
+    }
+
+    public void SetHealth(float value)
+    {
+        health.MaxHealth = value;
+        transform.localScale *= health.MaxHealth;
+        rigidbody.mass = health.MaxHealth;
+        audio.pitch *= (1 - health.MaxHealth / settings.rockMaxHealth) * 2;
     }
 
     private void OnDied()

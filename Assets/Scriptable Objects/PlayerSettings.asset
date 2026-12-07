@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79d78ad800518de4d894faf86060087c, type: 3}
   m_Name: PlayerSettings
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSettings
-  throttleRate: 0.52
+  throttleRate: 0.5
   stabilizeMultiplier: 0.00001
-  atkDamage: 3
-  laserSpeed: 500
+  atkDamage: 1
+  laserSpeed: 100
   laser: {fileID: 1602302004832138721, guid: 7472258e6367d634f8351fb023ca37cd, type: 3}
-  laserLifetime: 2
+  laserLifetime: 0.5
