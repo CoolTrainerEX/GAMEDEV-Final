@@ -620,6 +620,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db73917b8746280478d3719edb3c1254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
+  mixer: {fileID: 24100000, guid: ea09d195609d82847a8dde64eade14a1, type: 2}
 --- !u!82 &2072355291
 AudioSource:
   m_ObjectHideFlags: 0
