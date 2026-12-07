@@ -29,6 +29,11 @@ public class Rock : MonoBehaviour
         audio = GetComponent<AudioSource>();
     }
 
+    void OnDestroy()
+    {
+        health.Died -= OnDied;
+    }
+
     public void SetHealth(float value)
     {
         health.MaxHealth = value;

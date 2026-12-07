@@ -72,19 +72,18 @@ public class GameUIManager : MonoBehaviour
 
         foreach (var kvp in upgradeBars)
         {
-            if (kvp.Value.parent is Button button) button.clicked += OnUpgrade(kvp.Key);
+            if (kvp.Value.parent is Button button) button.clicked += () => playerStats.TryLevelUp(kvp.Key);
 
             kvp.Value.highValue = playerStats.MaxLevels[kvp.Key];
         }
 
         progressBar.highValue = GameManager.Instance.Goal;
-        rootElement.Q<Button>("Play").clicked += OnPlay;
-        rootElement.Q<Button>("Exit").clicked += OnExit;
-    }
-
-    private Action OnUpgrade(PlayerUpgrades.Upgrade upgrade)
-    {
-        return () => playerStats.TryLevelUp(upgrade);
+        rootElement.Q<Button>("Play").clicked += () => GameManager.Instance.TogglePause();
+        rootElement.Q<Button>("Exit").clicked += () =>
+        {
+            GameManager.Instance.TogglePause();
+            SceneManager.LoadScene("Menu");
+        };
     }
 
     private void OnPause(bool paused)
@@ -99,16 +98,5 @@ public class GameUIManager : MonoBehaviour
             hudElement.style.display = DisplayStyle.Flex;
             pauseElement.style.display = DisplayStyle.None;
         }
-    }
-
-    private static void OnPlay()
-    {
-        GameManager.Instance.TogglePause();
-    }
-
-    private static void OnExit()
-    {
-        GameManager.Instance.TogglePause();
-        SceneManager.LoadScene("Menu");
     }
 }

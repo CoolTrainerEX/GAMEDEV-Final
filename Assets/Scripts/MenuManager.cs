@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
@@ -6,6 +8,8 @@ using Cursor = UnityEngine.Cursor;
 [RequireComponent(typeof(PanelRenderer))]
 public class MenuManager : MonoBehaviour
 {
+    [SerializeField] AudioMixer mixer;
+
     private PanelRenderer panelRenderer;
     private int version = 0;
 
@@ -30,17 +34,13 @@ public class MenuManager : MonoBehaviour
         if (this.version == version) return;
 
         this.version = version;
-        rootElement.Q<Button>("Play").clicked += OnPlay;
-        rootElement.Q<Button>("Exit").clicked += OnExit;
-    }
+        rootElement.Q<Button>("Play").clicked += () => SceneManager.LoadScene("Game");
+        rootElement.Q<Button>("Settings").clicked += () => rootElement.Q<VisualElement>("SettingsModal").style.display = DisplayStyle.Flex;
+        rootElement.Q<Button>("Exit").clicked += () => rootElement.Q<VisualElement>("ExitModal").style.display = DisplayStyle.Flex;
+        rootElement.Q<Button>("ExitBtn").clicked += () => Application.Quit();
 
-    private static void OnPlay()
-    {
-        SceneManager.LoadScene("Game");
-    }
+        rootElement.Q<Slider>("MusicVol").RegisterValueChangedCallback(evt => mixer.SetFloat("MusicVol", Mathf.Log10(Mathf.Max(evt.newValue, 0.0001f)) * 20));
 
-    private static void OnExit()
-    {
-        Application.Quit();
+        foreach (var btn in rootElement.Query<Button>(className: "modal-exit").Build()) btn.clicked += () => btn.parent.parent.style.display = DisplayStyle.None;
     }
 }

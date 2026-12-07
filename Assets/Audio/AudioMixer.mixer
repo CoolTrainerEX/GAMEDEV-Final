@@ -172,7 +172,13 @@ AudioMixerController:
   m_UpdateMode: 0
   m_ExposedParameters:
   - guid: 97081cab7e709284589242f35a5a9772
-    name: MasterVolume
+    name: MasterVol
+  - guid: a523913f118b84b4f8edb667d927efce
+    name: MusicVol
+  - guid: afc1557fce991df449550f7ee2d8c47d
+    name: SFXVol
+  - guid: 0ffe6ddae3968fc40949f8cf5332dba3
+    name: UIVol
   m_AudioMixerGroupViews:
   - guids:
     - 9480f21f20bc9034f8020e20e50153b8
@@ -233,7 +239,7 @@ AudioMixerSnapshotController:
     7bdb30b54917a4f49abd9a9a9cef6355: -60
     1bd7bf591239f8d46ab3da4f616a87f2: -60
     9f6710c91cc12b34886c12e006bfb253: -60
-    a523913f118b84b4f8edb667d927efce: -20
+    a523913f118b84b4f8edb667d927efce: 0
   m_TransitionOverrides: {}
 --- !u!244 &712539340874788650
 AudioMixerEffectController:

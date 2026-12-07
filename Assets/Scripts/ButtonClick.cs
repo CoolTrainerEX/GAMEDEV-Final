@@ -32,12 +32,7 @@ public class ButtonClick : MonoBehaviour
 
         foreach (var button in rootElement.Query<Button>().Build())
         {
-            button.clicked += OnClick;
+            button.clicked += () => audio.PlayOneShot(settings.clickAudio);
         }
-    }
-
-    private void OnClick()
-    {
-        audio.PlayOneShot(settings.clickAudio);
     }
 }

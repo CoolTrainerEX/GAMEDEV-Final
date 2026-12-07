@@ -30,17 +30,7 @@ public class OverManager : MonoBehaviour
         if (this.version == version) return;
 
         this.version = version;
-        rootElement.Q<Button>("Play").clicked += OnPlay;
-        rootElement.Q<Button>("Exit").clicked += OnExit;
-    }
-
-    private static void OnPlay()
-    {
-        SceneManager.LoadScene("Game");
-    }
-
-    private static void OnExit()
-    {
-        SceneManager.LoadScene("Menu");
+        rootElement.Q<Button>("Play").clicked += () => SceneManager.LoadScene("Game");
+        rootElement.Q<Button>("Exit").clicked += () => SceneManager.LoadScene("Menu");
     }
 }

@@ -4,6 +4,24 @@
     <ui:Label text="Space Rocks"/>
     <ui:VisualElement class="menu" style="flex-grow: 1;">
         <ui:Button text="Play" name="Play"/>
+        <ui:Button text="Settings" name="Settings"/>
         <ui:Button text="Quit Game" name="Exit"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="SettingsModal" class="modal" style="flex-grow: 1;">
+        <ui:Label text="Settings" class="modal-label"/>
+        <ui:VisualElement class="menu" style="flex-grow: 1;">
+            <ui:Slider label="Master" high-value="1" fill="true" name="MasterVol" value="1"/>
+            <ui:Slider label="Music" high-value="1" fill="true" name="MusicVol" value="1"/>
+            <ui:Slider label="SFX" high-value="1" fill="true" name="SFXVol" value="1"/>
+            <ui:Slider label="UI" high-value="1" fill="true" name="UIVol" value="1"/>
+            <ui:Button text="Back" class="modal-exit"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ExitModal" class="modal" style="flex-grow: 1;">
+        <ui:Label text="Are you sure you want to quit?" class="modal-label"/>
+        <ui:VisualElement class="menu" style="flex-grow: 1;">
+            <ui:Button text="Yes" name="ExitBtn"/>
+            <ui:Button text="No" class="modal-exit"/>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

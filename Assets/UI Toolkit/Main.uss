@@ -17,14 +17,14 @@ Button:focus {
 }
 
 .menu {
-    width: 75%;
+    min-width: 75%;
     margin: auto;
     justify-content: center;
 }
 
 .bars {
     justify-content: flex-start;
-    width: 75%;
+    min-width: 75%;
     margin: auto;
 }
 

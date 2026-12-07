@@ -3,8 +3,9 @@ Label {
     color: rgb(0, 0, 128);
     text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.502);
     -unity-text-align: middle-center;
-    flex-grow: 1;
     font-size: 50px;
     -unity-text-outline-color: rgba(255, 255, 255, 0.502);
     -unity-text-outline-width: 1px;
+    flex-shrink: 2;
+    flex-grow: 1;
 }
